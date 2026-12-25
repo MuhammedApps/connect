@@ -69,7 +69,7 @@ Ardından oturumu kapatıp açın. Uygulamada **Ayarlar → fare ve klavye izni*
   harici kütüphane yok, targetSdk 33. Kullanım betiğin başında yazar.
   `NOTIFICATIONS=0 ./build.sh` bildirim erişimi istemeyen sürümü üretir: Play Protect, internetten
   yüklenen ve bu erişimi isteyen APK'ları engelleyebilir. Bu sürümde bildirim, SMS ve arama aktarımı yoktur.
-- **Gradle projesi (Jetpack Compose):** aşağıdaki yollarla derlenir; henüz derlenmedi.
+- **Gradle projesi (Jetpack Compose):** aşağıdaki yollarla derlenir (GitHub Actions'ta derlendi).
 
 
 - **Android Studio:** `android/` klasörünü açın → *Build → Build APK(s)*.
@@ -114,7 +114,7 @@ Android 13+ üzerinde mağaza dışından kurulan APK'da bildirim erişimi gri g
 
 ### Yazıldı, gerçek cihazda henüz denenmedi
 - `build.sh` APK'sı derlendi ve imzası doğrulandı, ama **hiçbir cihazda çalıştırılmadı**
-- Jetpack Compose sürümü henüz derlenmedi
+- Jetpack Compose sürümü GitHub Actions'ta derlendi (debug APK); cihazda denenmedi
 - Tüm Android arayüzü ve servisleri: keşif, otomatik yeniden bağlanma, paylaş menüsü,
   bildirim aktarımı ve yanıt, arama/SMS uyarıları, pil okuma, zil, dosya kaydetme,
   dokunmatik yüzey, klavye, sunum, medya ekranı, açılışta başlatma
