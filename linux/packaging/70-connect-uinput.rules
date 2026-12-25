@@ -1,0 +1,3 @@
+# Oturumu açık kullanıcının sanal fare/klavye oluşturmasına izin verir.
+# Dikkat: kullanıcının çalıştırdığı her program tuş gönderebilir hale gelir.
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"

@@ -1,0 +1,2 @@
+#!/bin/sh
+PYTHONPATH=/usr/lib/connect-app exec /usr/bin/python3 -m connect_app "$@"

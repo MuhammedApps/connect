@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Connect
+Comment=Telefonunuzu bilgisayara bağlayın
+Exec=connect-app
+Icon=connect
+Terminal=false
+Categories=Network;Utility;

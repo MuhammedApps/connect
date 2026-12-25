@@ -1,0 +1,25 @@
+# Maintainer: MUHAMMED APPS
+# Kaynak: proje ağacı içinden derlenir (cd linux/packaging && makepkg -si)
+pkgname=connect-muhammedapps
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Android telefon ile Linux bilgisayarı yerel ağda bağlar"
+arch=('any')
+license=('MIT')
+depends=('python' 'pyside6' 'qt6-svg' 'python-cryptography')
+optdepends=('playerctl: medya kontrolü'
+            'wireplumber: ses seviyesi (wpctl)'
+            'xdotool: X11 oturumunda uzaktan giriş'
+            'python-evdev: Wayland oturumunda uzaktan giriş')
+
+package() {
+  local src="$startdir/.."
+  install -d "$pkgdir/usr/lib/connect-app/connect_app/assets"
+  install -m644 "$src"/connect_app/*.py "$pkgdir/usr/lib/connect-app/connect_app/"
+  install -m644 "$src/connect_app/assets/connect.svg" "$pkgdir/usr/lib/connect-app/connect_app/assets/"
+  install -Dm644 "$src/connect_app/assets/connect.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/connect.svg"
+  install -Dm755 "$startdir/connect-app" "$pkgdir/usr/bin/connect-app"
+  install -Dm644 "$startdir/connect.desktop" "$pkgdir/usr/share/applications/connect.desktop"
+  install -Dm644 "$startdir/70-connect-uinput.rules" "$pkgdir/usr/share/connect-app/70-connect-uinput.rules"
+  install -Dm644 "$src/../LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
